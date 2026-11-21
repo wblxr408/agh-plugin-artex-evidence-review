@@ -1,0 +1,78 @@
+{
+  "name": "@wblxr408/artex-evidence-review",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Reconcile existing audit evidence and remediation records into a traceable findings register.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wblxr408/agh-plugin-artex-evidence-review"
+  },
+  "files": [
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "agh.market.json",
+    "skills"
+  ],
+  "agnes": {
+    "provides": [
+      "skills",
+      "bundle"
+    ],
+    "metadata": {
+      "displayName": "ARTEX Audit Evidence Review",
+      "summary": "Reconcile existing audit evidence and remediation records into a traceable findings register.",
+      "description": "Reconcile existing audit evidence and remediation records into a traceable findings register.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "ARTEX 审计证据复核",
+          "summary": "复核既有审计证据、整改和修复验证，形成可追溯的发现清单。",
+          "description": "复核既有审计证据、整改和修复验证，形成可追溯的发现清单。"
+        }
+      }
+    },
+    "contributions": [
+      {
+        "kind": "skill",
+        "id": "@wblxr408/artex-evidence-review",
+        "path": "./skills/artex-evidence-review/SKILL.md"
+      }
+    ],
+    "bundles": {
+      "review": {
+        "profile": {
+          "skills": [
+            "artex-evidence-review"
+          ],
+          "toolPolicy": {
+            "readOnly": true
+          }
+        },
+        "presets": {
+          "artex-evidence-review": {
+            "name": "artex-evidence-review",
+            "extends": "standard"
+          }
+        },
+        "launch": {
+          "title": {
+            "en": "ARTEX Audit Evidence Review",
+            "zh-CN": "ARTEX 审计证据复核"
+          },
+          "description": {
+            "en": "Reconcile existing audit evidence and remediation records into a traceable findings register.",
+            "zh-CN": "复核既有审计证据、整改和修复验证，形成可追溯的发现清单。"
+          },
+          "preset": "artex-evidence-review",
+          "prompt": {
+            "mode": "draft",
+            "text": {
+              "en": "$artex-evidence-review Review my audit records. Link each finding to its sources and verification status.",
+              "zh-CN": "$artex-evidence-review 请复核我提供的审计证据和整改记录，列出状态、依据和待补材料。"
+            }
+          }
+        }
+      }
+    }
+  }
+}
